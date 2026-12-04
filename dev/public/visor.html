@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Resultados de la Votacion</title>
+        <link rel="stylesheet" href="css/basic.css" />
+        <script src="js/jquery.min.js"></script>
+    </head>
+    <body>
+        <div class="contenido_base">
+            <div id="mapa">
+                <div id="fondo"></div>
+                <img class="boton fin" id="siguiente" />
+                <div id="resultados">
+                    <div id="si"></div>
+                    <div id="no"></div>
+                    <div id="abs"></div>
+                    <div id="total"></div>
+                    <div id="aus"></div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script>
+        $(function(){
+            var botonSiguiente=$("#siguiente").hide();
+            var usuario=JSON.parse(sessionStorage.getItem("usuario"));            
+            if (usuario!=null) {
+                if (usuario.tipo=="presidente" || usuario.tipo=="vicepresidente1" || usuario.tipo=="vicepresidente2") {
+                    botonSiguiente.show();
+                    botonSiguiente.click(function(){
+                        window.top.goto("espera");
+                    });
+                }
+            }
+            window.top.visorCallback=gotVotos;
+            window.top.ws.send(JSON.stringify({command:"resultados"}));
+        });
+
+        function gotVotos(votos) {
+            $("#si").text(votos.si);
+            $("#no").text(votos.no);
+            $("#abs").text(votos.abs);
+            $("#total").text(votos.total);
+            $("#aus").text(votos.aus);
+            $("#puestos").text(votos.pos.length);
+            
+            var presidencial=false;
+            /*
+            if (window.top.puesto && window.top.puesto.substr(0,1).toLocaleLowerCase()=="a") {
+                presidencial=true;
+            }
+            //*/
+
+            
+            if (presidencial) {
+                $("#mapa #fondo").addClass("presidencial");
+                $("#resultados").addClass("presidencial");
+                $("#siguiente").addClass("presidencial");
+            }
+            var mapa=$("#mapa");
+            for (var i=0;i<votos.pos.length;i++) {
+                var pos=votos.pos[i];
+                // crear elemento y posicionarlo
+                var item=$("<img />").addClass("voto").appendTo(mapa);
+                if (!presidencial) pos.y=(100-pos.y-2.5);
+                else {
+                    pos.x=100-pos.x-1;
+                    if (pos.pos.substr(0,1).toLocaleLowerCase()=="a") 
+                        pos.y-=1;
+                }
+                item.css("left",pos.x+"%");
+                item.css("top",pos.y+"%");
+                item.css("width",pos.s+"%");
+                item.css("height",(pos.s*2)+"%");
+                // buscar el sentido de voto de ese puesto
+                for (var v=0;v<votos.votos.length;v++) {
+                    var voto=votos.votos[v];
+                    if (voto.pos==pos.pos) {
+                        if (voto.voto<0) item.addClass("no");
+                        else if (voto.voto>0) item.addClass("si");
+                        else if (voto.voto==0) item.addClass("abs");
+                    }
+                }
+            }
+        }
+    </script>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>Sistema de Votaciones - Diputación de Malaga</title>
+        <link rel="stylesheet" href="css/basic.css" />
+        <script src="js/jquery.min.js"></script>
+        <script src="js/sha1.js"></script>
+        <script src="js/index.js"></script>
+    </head>
+    <body class="main">
+        <div class="horizontal">
+            <div class="bloque" id="hora">00:00:00</div>
+            <div class="bloque" id="posInfo">
+                <div id="info"></div>
+                <div id="cerrarPuesto"> </div>
+            </div>
+            <div class="bloque" id="idInfo">
+                <div id="info"></div>
+                <div id="cerrarSesion"> </div>
+            </div>
+        </div>
+        <div class="modal" id="idForm">
+            <div class="bloque">
+                <p>INICIAR SESIÓN</p>
+                <div class="inputs">
+                    DNI:
+                    <input type="text" id="id" readonly placeholder="DNI" maxlength="8" size="10" />
+                    PIN:
+                    <input type="password" id="pin" readonly placeholder="PIN" maxlength="4" size="4" />
+                </div><br/>
+                <div style="text-align: right">
+                    <img src="media/01.png" class="tecla" id="1">
+                    <img src="media/02.png" class="tecla" id="2">
+                    <img src="media/03.png" class="tecla" id="3">
+                    <img src="media/04.png" class="tecla" id="4">
+                    <img src="media/05.png" class="tecla" id="5"></br>
+                    <img src="media/06.png" class="tecla" id="6">
+                    <img src="media/07.png" class="tecla" id="7">
+                    <img src="media/08.png" class="tecla" id="8">
+                    <img src="media/09.png" class="tecla" id="9">
+                    <img src="media/00.png" class="tecla" id="0"></br>
+                    <img src="media/Borrar.png" class="tecla" id="borrar">
+                    <img src="media/Entrar.png" class="tecla" id="identificar">
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="posForm">
+            <div id="mapa" >
+                <div id="fondo_puestos"></div>
+                <img src="media/Entrar.png" id="posicionar" />
+            </div>
+            <!--
+            <div class="bloque">
+                <div>
+                    LETRA:
+                    <input type="text" id="letra" readonly maxlength="1" size="1" />
+                    <div id="letra">
+                        <button class="tecla">A</button>
+                        <button class="tecla">B</button>
+                        <button class="tecla">C</button>
+                        <button class="tecla">D</button>
+                        <button class="tecla">E</button>
+                    </div>
+                </div>
+                <br/>
+                <div>
+                    NUMERO:
+                    <input type="text" id="numero" readonly maxlength="1" size="1" />
+                    <div id="numero">
+                        <button class="tecla">1</button>
+                        <button class="tecla">2</button>
+                        <button class="tecla">3</button>
+                        <button class="tecla">4</button>
+                        <button class="tecla">5</button></br>
+                        <button class="tecla">6</button>
+                        <button class="tecla">7</button>
+                        <button class="tecla">8</button>
+                        <button class="tecla">9</button>
+                        <button class="tecla">0</button>
+                    </div>
+                </div>
+                <br/>
+                <div>
+                    
+                </div>
+            </div>
+            <!-- -->
+        </div>
+        <div class="alerta">
+                <h3>motivo</h3>
+        </div>
+        <iframe id="content" class="content" >
+        </iframe>
+    </body>
+</html>

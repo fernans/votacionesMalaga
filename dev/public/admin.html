@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Modo visor</title>
+        <link rel="stylesheet" href="css/basic.css" />
+        <style>
+            * {
+                cursor:default;
+                user-select:default;
+                webkit-user-select:default;
+            }
+        </style>
+        <script src="js/jquery.min.js"></script>
+        <script src="js/sha1.js"></script>
+    </head>
+    <body style="font-size: 24pt;">
+        <div>Panel de Administración</div>
+        <img id="nuevo" class="boton nuevo" />
+        <div class="scroll">
+             <table>
+                <thead>
+                    <td style="width:15%">Id</td>
+                    <td style="width:45%">Nombre</td>
+                    <td style="width:15%">Tipo</td>
+                    <td style="width:25%">Acciones</td>
+                </thead>   
+                <tbody>
+                </tbody>
+            </table>
+            <hr>
+        </div>
+        <div id="confirmar" class="alerta">
+                <h3>Confirme la Acción</h3>
+                <div>Eliminar Usuario: <span id="info"></span></div>
+                <br>
+                <div>
+                    <img id="si" class="boton aceptar" /> <img id="no" class="boton cancelar" />
+                </div>
+        </div>
+        <div id="detalle" class="detalle">
+            <div class="bloque">
+                <div>ID: <input type="number" id="id" size="20" maxlenght="8" readonly="false"></div>
+                <div>Nombre: <input type="text" id="nombre" size="20"></div>
+                <div>Tipo:
+                        <select id="tipo">
+                            <option value="diputado">Diputado</option>
+                            <option value="presidente">Presidente</option>  
+                            <option value="secretario">Secretario/a</option>  
+                            <option value="admin">Administrador</option>
+                            <option value="vicepresidente1">Vicepresidente 1</option>
+                            <option value="vicepresidente2">Vicepresidente 2</option>
+                        </select>
+                </div>
+                <br>
+                <div>
+                    PIN:
+                    <input type="password" id="pin" placeholder="PIN" maxlength="4" size="4" value="">
+                </div>
+                <br>
+                <div>
+                    <img id="guardar" class="boton guardar" /> <img id="cancelar" class="boton descartar" />
+                </div>
+            </div>
+            
+            <div id="error" class="alerta">
+                <h1>ERROR</h1>
+                <h3><span id="motivo"></span></h3>
+            </div>
+        </div>        
+    </body>
+    <script>
+        var fila=`
+            <tr>
+                <td id="id"></td>
+                <td id="nombre"></td>
+                <td id="tipo"></td>
+                <td><img id="editar" class="boton editar" /> <img id="borrar" class="boton borrar"/></td>
+            </tr>
+        `;
+        $(function(){
+            $("#confirmar").hide();
+            $("#confirmar #si").click(confirmarSi);
+            $("#confirmar #no").click(confirmarNo);
+            $("#detalle").hide();
+            $("#detalle #guardar").click(guardar);
+            $("#detalle #cancelar").click(cancelar);
+            $("#error").hide();
+            $("#nuevo").click(nuevo);
+            window.top.adminCallback=gotUsuarios;
+            window.top.ws.send(JSON.stringify({command:"usuarios"}));
+            window.top.adminACK=guardarACK;
+            
+            document.onkeydown = window.top.suppressBackspace;
+            document.onkeypress = window.top.suppressBackspace;
+        });
+
+        var usuarios=null;
+        function gotUsuarios(data) {
+            usuarios=data.usuarios;
+            var tabla=$("tbody").empty();
+            for (var u=0;u<usuarios.length;u++) {
+                var us=usuarios[u];
+                var item=$(fila).appendTo(tabla);
+                item.find("#id").text(us.id);
+                item.find("#nombre").text(us.nombre);
+                item.find("#tipo").text(us.tipo);
+                item.find("#editar").click(editar).data("id", us.id);
+                item.find("#borrar").click(borrar).data("id", us.id);
+            }
+        }
+
+        var currentUser=null;
+        var creandoNuevo=false;
+        function getUserFromId(id) {
+            for (var u=0;u<usuarios.length;u++) {
+                var us=usuarios[u];
+                if (us.id==id) return us;
+            }
+            return null;
+        }
+
+        function editar() {
+            $("#error").hide();
+            currentUser=getUserFromId($(this).data("id"));
+            creandoNuevo=false;
+            $("#detalle #id").val(currentUser.id).attr("readonly",true);
+            $("#detalle #nombre").val(currentUser.nombre);
+            $("#detalle #tipo").val(currentUser.tipo);
+            $("#detalle #pin").val("");
+            $("#detalle").show();   
+        }
+
+        function nuevo() {
+            $("#error").hide();
+            currentUser={id:"", nombre:"", pin:"", tipo:"diputado"};
+            creandoNuevo=true;
+            $("#detalle #id").val(currentUser.id).attr("readonly",false);
+            $("#detalle #nombre").val(currentUser.nombre);
+            $("#detalle #tipo").val(currentUser.tipo);
+            $("#detalle #pin").val("");
+            $("#detalle").show(); 
+        }
+
+        function guardar() {
+            // comprobar si todos los campos son validos
+            var error=null;
+            if (error==null) {
+                currentUser.id=$("#detalle #id").val();
+                if (currentUser.id.length!=8) error="El ID ha de ser de 8 digitos";
+            }
+            if (error==null) {
+                currentUser.nombre=$("#detalle #nombre").val();
+                if (currentUser.nombre.length==0) error="Debe introducir un Nombre";
+            }
+            if (error==null) {
+                currentUser.tipo=$("#detalle #tipo").val();
+                if (currentUser.tipo==null) error="Debe seleccionar un Tipo de usuario";
+            }
+            if (error==null) {
+                currentUser.pin=$("#detalle #pin").val();
+                if (isNaN(parseInt(currentUser.pin))) {
+                    error="El PIN debe ser numérico";
+                }
+                else if (currentUser.pin.length!=4) {
+                    error="Debe introducir un PIN de 4 digitos"
+                } else currentUser.pin=Sha1.hash(currentUser.pin);
+            }
+            if (error!=null) {
+                // errores
+                $("#error #motivo").text(error);
+                $("#error").fadeIn().delay(2000).fadeOut("slow");
+                return;
+            }
+            // aplicar cambios
+            if (creandoNuevo) {
+                window.top.ws.send(JSON.stringify({command:"admin", action:"new", user:currentUser}));
+            } else {
+                window.top.ws.send(JSON.stringify({command:"admin", action:"update", user:currentUser}));
+            }
+        }
+
+        function guardarACK(response) {
+            if (response.result) {
+                cancelar();
+                // actualizar lista
+                window.top.ws.send(JSON.stringify({command:"usuarios"}));
+            } else {
+                $("#error #motivo").text(response.error);
+                $("#error").fadeIn().delay(2000).fadeOut("slow");
+            }
+        }
+
+        function cancelar() {
+            $("#detalle").hide();
+            currentUser=null;
+        }
+
+
+        function borrar() {
+            currentUser=getUserFromId($(this).data("id"));
+            // mostrar alerta de confirmacion
+            $("#confirmar #info").text("("+currentUser.id+") "+currentUser.nombre);
+            $("#confirmar").fadeIn();
+        }
+
+        function confirmarSi() {
+            $("#confirmar").hide();
+            window.top.ws.send(JSON.stringify({command:"admin", action:"delete", user:currentUser}));
+            currentUser=null;
+            // update list
+            window.top.ws.send(JSON.stringify({command:"usuarios"}));
+        }
+        function confirmarNo() {
+            $("#confirmar").hide();
+            currentUser=null;
+        }
+
+
+    </script>
+</html>

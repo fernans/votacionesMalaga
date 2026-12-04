@@ -1,0 +1,1 @@
+@start bin\nw.exe app.nw

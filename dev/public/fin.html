@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Fin de la Votación</title>
+        <link rel="stylesheet" href="css/basic.css" />
+        <script src="js/jquery.min.js"></script>
+    </head>
+    <body>
+        <div class="contenido_base">
+            <h1>FIN DE LA VOTACIÓN</h1>
+            <br/>
+            <div>
+                <img class="boton volver" id="anterior" />
+                <img class="boton confirmar" id="siguiente" />
+            </div>
+        </div>
+    </body>
+    <script>
+        $(function(){
+            var botonSiguiente=$("#siguiente").hide();
+            var botonAnterior=$("#anterior").hide();
+            var usuario=JSON.parse(sessionStorage.getItem("usuario"));            
+            if (usuario!=null) {
+                if (usuario.tipo=="presidente" || usuario.tipo=="vicepresidente1" || usuario.tipo=="vicepresidente2") {
+                    botonSiguiente.show();
+                    botonSiguiente.click(function(){
+                        window.top.goto("visor");
+                    });
+                    botonAnterior.show();
+                    botonAnterior.click(function(){
+                        window.top.goto("votar");
+                    });
+                }
+            }
+        });
+    </script>
+</html>

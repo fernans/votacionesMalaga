@@ -1,0 +1,363 @@
+* {
+    cursor: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@font-face {
+    font-family: 'customfont';
+    src: url('../media/fru.otf');
+}
+
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    margin: 0px;
+    padding: 0px;
+    font-family: 'customfont';
+    font-size: 28pt;
+    font-weight: bold;
+}
+
+body.main {
+    background-image: url('../media/background.png')
+}
+body.visor {
+    background-image: url(../media/background_server.png);
+}
+
+.horizontal {
+    width: 100%;
+    height: 160px;
+}
+
+.seccion {
+    background: cyan;
+    display: inline-block;
+}
+
+.bloque {
+    align-self: center;
+}
+
+.center {
+    text-align: center;
+}
+.left {
+    text-align: left;
+}
+.right {
+    text-align: right;
+}
+
+.modal {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    height: 80%;
+    background: rgb(216, 216, 216);
+}
+
+.alerta {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-image: url(../media/error.png);
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.content {
+    width: 100%;
+    height: 80%;
+    border: none;
+}
+.content.fullscreen {
+    position: absolute;
+    top: 0px;
+    left:0px;
+    width:100%;
+    height: 100%;
+    background: white;
+}
+
+.contenido_base {
+    height: 95%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    text-align: center;
+}
+
+
+/* INICIO SESION */
+.tecla {
+    margin: 10px;
+}
+
+input {
+    border: none;
+    border-radius: 3px;
+}
+
+input {
+    font-size: 28pt;
+    font-weight: bold;
+}
+
+.bloque#posInfo {
+    position: absolute;
+    display: flex;
+    left: 85%;
+    top: 42px;
+}
+.bloque #cerrarPuesto {
+    width: 50px;
+    height: 50px;
+}
+
+.bloque#idInfo {
+    position: absolute;
+    display: flex;
+    left: 62%;
+    top: 42px;
+}
+.bloque #cerrarSesion {
+    width: 50px;
+    height: 50px;
+}
+
+.bloque#hora {
+    position: absolute;
+    display: flex;
+    left: 50%;
+    top: 35px;
+    transform: translateX(-75%);
+    border: 1px solid gray;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+
+#mapa #fondo_puestos {
+    width: 100%;
+    height: 100%;
+    content: url(../media/mapa_puestos.png);
+}
+#mapa .puesto {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    content: url('../media/puesto.png');
+}
+#mapa .puesto_on {
+    content: url('../media/puesto_on.png');
+}
+#mapa #posicionar {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+}
+
+
+/*   VOTAR   */
+.boton.iniciar {
+    content: url(../media/Iniciar_votacion.png);
+    width: 243px;
+    height: auto;
+}
+.boton.continuar {
+    content: url(../media/Continuar.png);
+    width: 243px;
+    height: auto;
+}
+.boton.terminar {
+    content: url(../media/Terminar.png);
+    width: 243px;
+    height: auto;
+}
+
+.boton.si {
+    content: url(../media/AFavor.png);
+    width: 243px;
+    height: auto;
+}
+.boton.no {
+    content: url(../media/En_Contra.png);
+    width: 243px;
+    height: auto;
+}
+.boton.abs {
+    content: url(../media/Abstencion.png);
+    width: 243px;
+    height: auto;
+}
+
+.boton.fin {
+    position: absolute;
+    top: 75%;
+    right: 34%;
+    content: url(../media/Fin.png);
+    width: 120px;
+    height: auto;
+}
+.boton.fin.presidencial {
+    top: 25px;
+}
+
+
+.boton.confirmar {
+    content: url(../media/confirmar.png);
+    width: 243px;
+    height: auto;
+}
+.boton.volver {
+    content: url(../media/Volver.png);
+    width: 243px;
+    height: auto;
+}
+
+.pressed {
+    border-radius: 7px;
+    border: 5px solid rgba(0,122,195,255);
+    box-shadow: 0px 0px 10px 10px grey;
+}
+
+
+/*  VISOR  */
+
+#mapa {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#mapa #fondo {
+    width: 100%;
+    height: 100%;
+    content: url(../media/mapa.jpg);
+}
+#mapa #fondo.presidencial {
+    content: url(../media/mapa_server.png);
+}
+
+#mapa .voto {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+}
+#mapa .voto.si {
+    visibility: visible;
+    content: url(../media/si.png);
+}
+#mapa .voto.no {
+    visibility: visible;
+    content: url(../media/no.png);
+}
+#mapa .voto.abs {
+    visibility: visible;
+    content: url(../media/abs.png);
+}
+
+#resultados {
+    position: absolute;
+    top: 24%;
+    right: 35%;
+    text-align: right;
+    font-size: 32pt;
+    height: 100%;
+}
+#resultados.presidencial {
+    top: 88px;
+}
+#resultados div {
+        height: 11.7%;
+}
+
+#resultados #aus {
+    display: none;
+}
+
+/*  ADMIN */
+.detalle {
+    position: absolute;
+    top: 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: lightgrey;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.scroll {
+    height: 85%;
+    overflow: scroll;
+    overflow-x: hidden;
+}
+table {
+    width:100%;
+}
+thead {
+    background-color: darkblue;
+    color:white;
+}
+tr:nth-child(even) {
+    background-color: lightyellow;
+}
+
+#tipo {
+    font-size: 28pt;
+}
+#tipo option {
+    font-size: 28pt;
+}
+
+
+.boton.nuevo {
+    content: url(../media/Crear_usuario.png);
+    width: 120px;
+    height: auto;
+}
+.boton.editar {
+    content: url(../media/Editar.png);
+    width: 120px;
+    height: auto;
+}
+.boton.borrar {
+    content: url(../media/eliminar.png);
+    width: 120px;
+    height: auto;
+}
+.boton.guardar {
+    content: url(../media/guardar.png);
+    width: 243px;
+    height: auto;
+}
+.boton.descartar {
+    content: url(../media/descartar.png);
+    width: 243px;
+    height: auto;
+}
+.boton.aceptar {
+    content: url(../media/aceptar.png);
+    width: 243px;
+    height: auto;
+}
+.boton.cancelar {
+    content: url(../media/cancelar.png);
+    width: 243px;
+    height: auto;
+}

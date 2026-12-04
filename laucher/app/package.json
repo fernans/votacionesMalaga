@@ -1,0 +1,24 @@
+{
+  "name": "launcher",
+  "version": "1.0.0",
+  "description": "",
+  "main": "http://localhost",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "single-instance": true,
+  "author": "",
+  "window": {
+    "toolbar": false,
+    "width": 1600,
+    "height": 900,
+    "position": "center",
+    "fullscreen": false,
+    "frame": false,
+    "always-on-top": true,
+    "__kiosk": true
+  },
+  "license": "ISC",
+  "dependencies": {
+  }
+}

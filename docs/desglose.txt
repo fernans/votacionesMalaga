@@ -1,0 +1,42 @@
+SERVER
+config.json
+  id_puesto, x,y, scale
+
+usuarios.json
+  dni, tipo, sha1(pin)
+
+votacion_fecha_hora
+  dni, voto (si, no, abstencion, ausente) [lista con TODOS los usuarios existentes]
+
+
+
+SECRETARIA (VISOR) [resolucion base: 1280x800]
+sin pin
+
+TODOS (excepto visor)
+pedir posicion del tablet (id_puesto = A5... etc)
+pedir DNI y PIN
+accede a cada pantalla, segun tipo de usuario
+[presidente, diputado y visor. sincronizado por socket]
+
+
+ADMIN
+(cif_cubensis/pin) usuario_hardcoded
+  lista usuarios
+  crear usuario
+  eliminar usuario
+  cambiar tipo de usuario (visor, admin, presidente, diputado)
+  reset pin (introducir nuevo pin 2 veces)
+
+PRESIDENTE
+(gestiona los cambios de estado, y tambien vota)
+  espera
+  votacion abierta
+  votar (si, no, abstencion)
+  fin de votación (confirmar cierre) [volver a votacion abierta]
+  --- se guarda log de votacion ---
+  visor de resultados
+  (vuelta a espera)
+
+DIPUTADO
+(solo puede ver y votar cuando esté abierta)

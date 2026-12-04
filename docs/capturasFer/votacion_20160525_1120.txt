@@ -1,0 +1,2 @@
+11111111	Presidente	presidente	Ausente
+22222222	Diputado	diputado	No
