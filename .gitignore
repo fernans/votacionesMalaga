@@ -1,0 +1,32 @@
+# Build / distribution outputs (generated from laucher/ and dev/)
+/release/
+/release32/
+/laucher/release/
+/laucher/buildTools/
+/laucher/app.nw
+
+# Node.js dependencies (install with: npm install)
+node_modules/
+
+# Logs and runtime debug
+*.log
+npm-debug.log*
+
+# Runtime voting logs and local app data (generated at runtime)
+/dev/output/
+/laucher/data/
+
+# Backups and packaged archives (kept outside the repository)
+/public.rar
+*.rar
+*.zip
+*.7z
+
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE local files
+.vs/
+*.user
